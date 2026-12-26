@@ -1,6 +1,6 @@
 /* Inti aplikasi: API, cache data (tampil dulu, segarkan di latar), router, dialog, dan alat bantu tampilan. */
 'use strict';
-const VERSI = '1.0.0';
+const VERSI = '1.0.1';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ik = (n, k = '') => `<svg class="ik ${k}" aria-hidden="true"><use href="#i-${n}"/></svg>`;

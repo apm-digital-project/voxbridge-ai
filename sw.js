@@ -1,6 +1,6 @@
 /* Service worker: menyimpan berkas tampilan supaya aplikasi terbuka seketika dan tetap bisa dibuka saat offline.
    Data dari server TIDAK pernah disimpan di sini. Naikkan VERSI setiap kali memperbarui berkas di GitHub. */
-const VERSI = 'vb-1.0.0', V = '?v=1.0.0';
+const VERSI = 'vb-1.0.1', V = '?v=1.0.1';
 const ASET = ['./', 'index.html', 'manifest.json', 'css/app.css' + V, ...['config', 'ikon', 'bahasa', 'inti', 'katalog', 'suara', 'qr', 'cetak', 'hal-umum', 'hal-sesi', 'hal-chat', 'hal-akun', 'app'].map(f => 'js/' + f + '.js' + V), 'fonts/nunito.woff2', 'fonts/inter.woff2', 'fonts/inter-cyr.woff2', 'img/langit.webp', 'img/voxi-sapa.webp', 'img/voxi-dengar.webp', 'img/voxi-login.webp', 'icons/icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSI).then(c => c.addAll(ASET.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('vb-') && n !== VERSI && n !== 'vb-berkas').map(n => caches.delete(n)))).then(() => self.clients.claim())));

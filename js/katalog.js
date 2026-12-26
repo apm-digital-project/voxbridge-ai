@@ -39,7 +39,7 @@ const Bhs = {
   /* <option> untuk pemilih bahasa: dunia + daerah yang siap */
   opsi(pilih, o = {}) {
     const op = b => `<option value="${b.id}" ${b.id === pilih ? 'selected' : ''}>${esc(b.daerah ? b.nama + (b.status === 'teks' ? ' (' + L('teks') + ')' : '') : L(b.nama) + (b.asli !== L(b.nama) ? ' · ' + b.asli : ''))}</option>`;
-    return (o.auto ? `<option value="auto" ${pilih === 'auto' ? 'selected' : ''}>${L('Deteksi otomatis')}</option>` : '') + `<optgroup label="${L('Bahasa dunia')}">${Object.values(this.dunia).map(op).join('')}</optgroup>` +
+    return (o.auto ? `<option value="auto" ${pilih === 'auto' ? 'selected' : ''}>${L('Otomatis')}</option>` : '') + `<optgroup label="${L('Bahasa dunia')}">${Object.values(this.dunia).map(op).join('')}</optgroup>` +
       (o.tanpaDaerah ? '' : `<optgroup label="${L('Bahasa daerah Indonesia')}">${this.urutD.filter(b => b.status === 'suara' || b.status === 'teks').map(op).join('')}</optgroup>`);
   },
   bendera(k) {
